@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pila - Estructura de Datos</title>
+
+</head>
+<body>
+    <header>
+        <h1>Apilar y desapilar</h1>
+        <p>Apilar y desapilar </p>
+    </header>
+    <main>
+        <div>
+            <input id="valueInput" type="number" placeholder="Valor a apilar">
+            <button id="pushBtn">Apilar</button>
+            <button id="popBtn">Desapilar</button>
+            <button id="topBtn">Ver Tope</button>
+            <button id="baseBtn">Ver Base</button>
+        </div>
+        <div id="output"></div>
+        <h2>Contenido de la pila</h2>
+        <ul id="stackList"></ul>
+    </main>
+    <script>
+        class Pila {
+            constructor() {
+                this.items = [];
+            }
+            apilar(elemento) {
+                this.items.push(elemento);
+            }
+            desapilar() {
+                if (this.items.length === 0) {
+                    return "La pila está vacía";
+                }
+                return this.items.pop();
+            }
+            vertop() {
+                if (this.items.length === 0) {
+                    return "La pila está vacía";
+                }
+                return this.items[this.items.length - 1];
+            }
+            verbase() {
+                if (this.items.length === 0) {
+                    return "La pila está vacía";
+                }
+                return this.items[0];
+            }
+            listar() {
+                return [...this.items];
+            }
+        }
+
+        const pila = new Pila();
+        const output = document.getElementById('output');
+        const stackList = document.getElementById('stackList');
+
+        function refrescarVista() {
+            stackList.innerHTML = '';
+            pila.listar().forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                stackList.appendChild(li);
+            });
+        }
+
+        document.getElementById('pushBtn').addEventListener('click', () => {
+            const val = document.getElementById('valueInput').value;
+            if (val === '') {
+                output.textContent = 'Ingrese un número';
+                return;
+            }
+            pila.apilar(parseInt(val, 10));
+            output.textContent = `Apilado: ${val}`;
+            refrescarVista();
+            document.getElementById('valueInput').value = '';
+        });
+
+        document.getElementById('popBtn').addEventListener('click', () => {
+            const res = pila.desapilar();
+            output.textContent = `Desapilado: ${res}`;
+            refrescarVista();
+        });
+
+        document.getElementById('topBtn').addEventListener('click', () => {
+            output.textContent = `Tope: ${pila.vertop()}`;
+        });
+
+        document.getElementById('baseBtn').addEventListener('click', () => {
+            output.textContent = `Base: ${pila.verbase()}`;
+        });
+    </script>
+</body>
+</html>
